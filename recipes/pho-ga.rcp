@@ -1,0 +1,93 @@
+(recipe
+  (meta
+    (title "鶏むね肉のフォー")
+    (servings 2)
+    (locale ja)
+    (cuisine "ベトナム")
+    (course "メイン")
+    (prep-time "10分")
+    (cook-time "30分")
+    (time-required "40分"))
+
+
+  (let ((切った玉ねぎ
+         (-> (ing 玉ねぎ 100 g "約1/2個")
+             (op "皮をむいて半分に切る" :phase 下準備)))
+
+        (切ったしょうが
+         (-> (ing しょうが 20 g)
+             (op "よく洗い、皮つきのまま薄切りにする" :phase 下準備)))
+
+        (焼いた香味野菜
+         (op "玉ねぎとしょうがの切り口に焼き色をつける"
+             切った玉ねぎ 切ったしょうが
+             :tool フライパン :heat 中火 :time (5 min)
+             :attention :partial :phase 下準備))
+
+        (煎ったスパイス
+         (op "八角・クローブ・コリアンダーシードを乾煎りする"
+             (ing 八角 1 個)
+             (ing クローブ 2 個)
+             (ing コリアンダーシード 1 小さじ)
+             :tool フライパン :heat 弱火 :time (1 2 min)
+             :until "焦げずに香りが立つ" :phase 下準備))
+
+        ((茹でた鶏肉 スープ鍋)
+         (-> (tool 鍋)
+             (op "水・鶏むね肉・香味野菜・スパイス・ナンプラーを入れる"
+                 (ing 水 500 ml)
+                 (ing 鶏むね肉 500 g "骨なし")
+                 (ing ナンプラー 20 ml)
+                 焼いた香味野菜 煎ったスパイス
+                 :phase スープ)
+             (op "蓋をせず沸騰させる"
+                 :heat 中火 :attention :partial :phase スープ)
+             (op "アクをすくう" :heat 弱火 :phase スープ)
+             (op "鶏むね肉を煮る"
+                 :heat 弱火 :time (15 20 min) :attention :partial
+                 :until "沸騰後3分ほど弱火、その後火を止めて15分ほど置く"
+                 :phase スープ)
+             (split "鶏むね肉を取り出す" :phase スープ)))
+
+        (裂いた鶏肉
+         (-> 茹でた鶏肉
+             (op "触れる温度まで冷ます"
+                 :time (5 min) :attention :none :phase 具材)
+             (op "食べやすい大きさに裂く" :phase 具材)))
+
+        (仕上げたスープ
+         (-> スープ鍋
+             (op "八角とクローブを取り除く"
+                 :tool ざる :phase スープ)
+             (op "砂糖を加える"
+                 (ing 砂糖 5 g)
+                 :phase スープ)
+             (op "熱々になるまで温める"
+                 :heat 中火 :attention :partial :phase スープ)
+             (op "味を見て塩で整える" (ing 塩) :phase スープ)))
+
+        (茹でた麺
+         (-> (ing フォー乾麺 160 g)
+             (op "袋の表示に従って水で戻す"
+                 (tool ボウル) (ing 水 "麺を戻す用")
+                 :attention :none :phase 麺)
+             (op "袋の表示に従ってたっぷりの湯で茹でる"
+                 (tool 麺茹で鍋) (ing 水 "麺を茹でる用")
+                 :heat 強火 :attention :partial :phase 麺)
+             (op "湯を切って器に分ける" :tool ざる :phase 麺)))
+
+        (刻んだ薬味
+         (op "小ねぎとパクチーを刻む"
+             (ing 小ねぎ 2 本)
+             (ing パクチー "好みで")
+             :phase 具材))
+
+        (くし切りライム
+         (-> (ing ライム "1/2" 個)
+             (op "くし切りにする" :phase 具材))))
+
+    (-> 茹でた麺
+        (op "鶏むね肉をのせる" 裂いた鶏肉 :phase 仕上げ)
+        (op "熱々のスープを注ぐ" 仕上げたスープ :phase 仕上げ)
+        (op "小ねぎとパクチーを散らす" 刻んだ薬味 :phase 仕上げ)
+        (op "ライムを添える" くし切りライム :phase 仕上げ))))
